@@ -1,0 +1,8 @@
+{
+  "name": "chesslearner-tools",
+  "private": true,
+  "type": "module",
+  "description": "Checks every puzzle with Stockfish before it goes on the site.",
+  "scripts": { "verify": "node verify.mjs" },
+  "dependencies": { "chess.js": "1.4.0", "stockfish": "19.0.1" }
+}
