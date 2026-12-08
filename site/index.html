@@ -2,66 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22201c">
   <title>Chess Learner</title>
-  <meta name="description" content="A new chess concept every day: a short lesson, then three puzzles. Beginner on Monday, advanced by Sunday.">
+  <meta name="description" content="A new chess concept every day: a short lesson, then three puzzles. Harder every day of the week.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9822;</text></svg>">
 </head>
 <body>
-  <header class="site-header">
-    <div class="inner">
-      <a class="brand" href="./">Chess Learner</a>
-      <nav class="daynav" aria-label="Change day">
-        <a id="prev" href="#">&larr; Previous day</a>
-        <a id="next" href="#">Next day &rarr;</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="inner">
-    <section class="intro">
-      <p class="meta"><span id="date"></span> · <span id="week"></span></p>
-      <nav id="strip" class="strip" aria-label="This week"></nav>
-    </section>
-
-    <section class="lesson card" aria-labelledby="concept">
-      <p class="level" id="level"></p>
-      <h1 id="concept">Loading today's lesson…</h1>
-      <p class="idea" id="idea"></p>
-      <div id="explanation" class="explanation"></div>
-
-      <h2>Worked example</h2>
-      <p id="example-intro"></p>
-      <div class="example">
-        <div class="board-wrap"><div id="example-board"></div></div>
-        <div class="example-side">
-          <p id="example-note" class="note" aria-live="polite"></p>
-          <div class="controls">
-            <button type="button" id="ex-reset">Start</button>
-            <button type="button" id="ex-back">Back</button>
-            <button type="button" id="ex-next" class="primary">Next</button>
-            <span id="ex-step" class="step"></span>
-          </div>
-        </div>
+  <div class="app">
+    <header class="top">
+      <a id="prev" class="nav" href="#" aria-label="Previous day">&lsaquo;</a>
+      <div class="title">
+        <div class="date"><span id="date"></span> · <span id="level"></span></div>
+        <h1 id="concept">Loading…</h1>
       </div>
+      <a id="next" class="nav" href="#" aria-label="Next day">&rsaquo;</a>
+    </header>
 
-      <h2>How to spot it</h2>
-      <ul id="spot"></ul>
-      <p class="takeaway"><strong>Remember:</strong> <span id="takeaway"></span></p>
-    </section>
+    <nav class="tabs" role="tablist" aria-label="Today">
+      <button type="button" role="tab" data-tab="lesson" class="tab">Lesson</button>
+      <button type="button" role="tab" data-tab="0" class="tab">Puzzle 1</button>
+      <button type="button" role="tab" data-tab="1" class="tab">Puzzle 2</button>
+      <button type="button" role="tab" data-tab="2" class="tab">Puzzle 3</button>
+    </nav>
 
-    <section aria-labelledby="puzzles-h">
-      <h2 id="puzzles-h" class="section-h">Today's puzzles</h2>
-      <p class="muted">Click a piece, then click where it should go. Each puzzle is a little harder than the last.</p>
-      <div id="puzzles" class="puzzles"></div>
-    </section>
-  </main>
+    <main class="stage">
+      <div class="board-box"><div id="board"></div></div>
 
-  <footer class="inner footer">
-    <p>A new concept every day. Lessons get harder from Monday to Sunday.</p>
-    <p class="muted">Lessons written for this site. Move logic by <a href="https://github.com/jhlywa/chess.js">chess.js</a>.</p>
-  </footer>
+      <section class="panel" aria-live="polite">
+        <!-- Lesson view -->
+        <div id="lesson-view">
+          <p class="idea" id="idea"></p>
+          <p class="note" id="note"></p>
+          <div class="controls">
+            <button type="button" id="ex-back" aria-label="Previous move">&larr;</button>
+            <button type="button" id="ex-next" class="primary">Next move</button>
+            <span id="ex-step" class="step"></span>
+            <button type="button" id="ex-reset" class="ghost">Restart</button>
+          </div>
+          <details id="more">
+            <summary>Read the lesson</summary>
+            <div id="explanation"></div>
+            <h3>How to spot it</h3>
+            <ul id="spot"></ul>
+            <p class="takeaway"><strong>Remember:</strong> <span id="takeaway"></span></p>
+          </details>
+        </div>
+
+        <!-- Puzzle view -->
+        <div id="puzzle-view" hidden>
+          <p class="prompt"><span id="pz-side"></span> <span id="pz-rating" class="muted"></span></p>
+          <p id="pz-status" class="status" role="status"></p>
+          <div class="controls">
+            <button type="button" id="pz-hint">Hint</button>
+            <button type="button" id="pz-solution">Solution</button>
+            <button type="button" id="pz-reset" class="ghost">Restart</button>
+            <button type="button" id="pz-next" class="primary" hidden>Next &rarr;</button>
+          </div>
+          <p id="pz-explain" class="explain" hidden></p>
+          <p class="source muted" id="pz-source"></p>
+        </div>
+      </section>
+    </main>
+
+    <nav id="strip" class="strip" aria-label="This week"></nav>
+  </div>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

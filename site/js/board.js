@@ -26,6 +26,7 @@ export class Board {
 
   build() {
     this.el.innerHTML = '';
+    this.squares = {};
     const ranks = this.orientation === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
     const files = this.orientation === 'w' ? FILES.split('') : FILES.split('').reverse();
     ranks.forEach((rank, ri) => {
@@ -43,6 +44,13 @@ export class Board {
         this.squares[sq] = d;
       });
     });
+  }
+
+  setOrientation(color) {
+    if (color === this.orientation) return;
+    this.orientation = color;
+    this.build();
+    this.render();
   }
 
   setPosition(fen) {

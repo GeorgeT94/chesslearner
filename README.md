@@ -2,16 +2,17 @@
 
 A daily chess lesson site. Every day has one concept: a short lesson with a
 worked example, then three puzzles on that concept. Concepts run from beginner
-on Monday to advanced on Sunday. See [CURRICULUM.md](CURRICULUM.md) for the plan.
+for club players on Monday to advanced on Sunday. Each day fits on one phone screen. See [CURRICULUM.md](CURRICULUM.md) for the plan.
 
 ## Layout
 
 - `site/` is the whole website: plain HTML, CSS and JavaScript, no build step.
   - `site/content/index.json` lists the weeks in rotation.
-  - `site/content/w1.json` is Week 1: seven lessons with three puzzles each.
+  - `site/content/w1.json` is Week 1: seven lessons with three Lichess puzzles each.
   - `site/vendor/chess.js` handles move rules (BSD-2 licence, see its LICENSE file).
 - `tools/` holds the content sources and the puzzle checker.
-  - `tools/week1.py` is the source for Week 1. Run `python3 week1.py > ../site/content/w1.json`.
+  - `tools/week1.py` is the source for Week 1 (lesson text plus Lichess puzzles). Run `python3 week1.py > ../site/content/w1.json`.
+  - `tools/data/sel.json` lists the Lichess puzzles picked for Week 1; `tools/show.mjs` prints them as boards.
   - `tools/verify.mjs` runs every puzzle through Stockfish and fails if a move is
     illegal, the expected move is not the engine's best, or a second move is
     nearly as good.
@@ -20,7 +21,7 @@ on Monday to advanced on Sunday. See [CURRICULUM.md](CURRICULUM.md) for the plan
 
     cd site && python3 -m http.server 8000
 
-Then open http://localhost:8000. Add `?date=2026-12-09` to view an earlier day.
+Then open http://localhost:8000. Add `?date=2026-12-09` to view an earlier day, and `&p=2` to open puzzle 2.
 
 ## Checking puzzles
 
